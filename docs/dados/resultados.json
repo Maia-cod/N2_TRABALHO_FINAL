@@ -1,0 +1,638 @@
+{
+  "geradoEm": "2026-12-01T19:24:56.232Z",
+  "n": 40,
+  "periodo": {
+    "inicio": "2026-10-05",
+    "fim": "2026-10-30"
+  },
+  "tempo": {
+    "n": 40,
+    "media": 371.05,
+    "mediana": 369,
+    "minimo": 159,
+    "maximo": 646,
+    "desvioPadrao": 106.99,
+    "variancia": 11446.46,
+    "coefVariacao": 28.8,
+    "q1": 294.75,
+    "q3": 440.25
+  },
+  "usuarios": {
+    "n": 40,
+    "media": 60.35,
+    "mediana": 60.5,
+    "minimo": 19,
+    "maximo": 112,
+    "desvioPadrao": 23.18,
+    "variancia": 537.52,
+    "coefVariacao": 38.4,
+    "q1": 40.5,
+    "q3": 76.5
+  },
+  "requisicoes": {
+    "n": 40,
+    "media": 156.93,
+    "mediana": 167,
+    "minimo": 37,
+    "maximo": 287,
+    "desvioPadrao": 62.01,
+    "variancia": 3845.71,
+    "coefVariacao": 39.5,
+    "q1": 106.25,
+    "q3": 195.25
+  },
+  "cpu": {
+    "n": 40,
+    "media": 46.33,
+    "mediana": 45.6,
+    "minimo": 13.6,
+    "maximo": 79.5,
+    "desvioPadrao": 16.41,
+    "variancia": 269.37,
+    "coefVariacao": 35.4,
+    "q1": 34.38,
+    "q3": 59.55
+  },
+  "correlacao_usuarios_tempo": 0.815,
+  "r2": 0.664,
+  "regressao": {
+    "a": 144.04,
+    "b": 3.762
+  },
+  "correlacao_cpu_tempo": 0.818,
+  "porTurno": {
+    "Manhã": {
+      "n": 14,
+      "tempo": {
+        "n": 14,
+        "media": 470.57,
+        "mediana": 455.5,
+        "minimo": 388,
+        "maximo": 646,
+        "desvioPadrao": 70.66,
+        "variancia": 4992.88,
+        "coefVariacao": 15,
+        "q1": 427.5,
+        "q3": 510.25
+      },
+      "usuarios": {
+        "n": 14,
+        "media": 81.57,
+        "mediana": 79.5,
+        "minimo": 58,
+        "maximo": 112,
+        "desvioPadrao": 15.02,
+        "variancia": 225.49,
+        "coefVariacao": 18.4,
+        "q1": 75.25,
+        "q3": 85.75
+      },
+      "errosTotal": 21,
+      "cpuMedia": 60.2
+    },
+    "Tarde": {
+      "n": 13,
+      "tempo": {
+        "n": 13,
+        "media": 354.38,
+        "mediana": 347,
+        "minimo": 159,
+        "maximo": 492,
+        "desvioPadrao": 87.46,
+        "variancia": 7648.42,
+        "coefVariacao": 24.7,
+        "q1": 305,
+        "q3": 396
+      },
+      "usuarios": {
+        "n": 13,
+        "media": 63.85,
+        "mediana": 61,
+        "minimo": 46,
+        "maximo": 88,
+        "desvioPadrao": 11.4,
+        "variancia": 129.97,
+        "coefVariacao": 17.9,
+        "q1": 58,
+        "q3": 69
+      },
+      "errosTotal": 7,
+      "cpuMedia": 49.6
+    },
+    "Noite": {
+      "n": 13,
+      "tempo": {
+        "n": 13,
+        "media": 280.54,
+        "mediana": 272,
+        "minimo": 202,
+        "maximo": 362,
+        "desvioPadrao": 58.42,
+        "variancia": 3412.44,
+        "coefVariacao": 20.8,
+        "q1": 221,
+        "q3": 340
+      },
+      "usuarios": {
+        "n": 13,
+        "media": 34,
+        "mediana": 34,
+        "minimo": 19,
+        "maximo": 52,
+        "desvioPadrao": 9.05,
+        "variancia": 81.83,
+        "coefVariacao": 26.6,
+        "q1": 29,
+        "q3": 39
+      },
+      "errosTotal": 0,
+      "cpuMedia": 28.1
+    }
+  },
+  "histograma": [
+    {
+      "ini": 150,
+      "fim": 200,
+      "qtd": 1
+    },
+    {
+      "ini": 200,
+      "fim": 250,
+      "qtd": 4
+    },
+    {
+      "ini": 250,
+      "fim": 300,
+      "qtd": 6
+    },
+    {
+      "ini": 300,
+      "fim": 350,
+      "qtd": 8
+    },
+    {
+      "ini": 350,
+      "fim": 400,
+      "qtd": 6
+    },
+    {
+      "ini": 400,
+      "fim": 450,
+      "qtd": 6
+    },
+    {
+      "ini": 450,
+      "fim": 500,
+      "qtd": 5
+    },
+    {
+      "ini": 500,
+      "fim": 550,
+      "qtd": 3
+    },
+    {
+      "ini": 550,
+      "fim": 600,
+      "qtd": 0
+    },
+    {
+      "ini": 600,
+      "fim": 650,
+      "qtd": 1
+    }
+  ],
+  "boxplot": {
+    "Manhã": {
+      "q1": 427.5,
+      "mediana": 455.5,
+      "q3": 510.3,
+      "min": 388,
+      "max": 544,
+      "fora": [
+        646
+      ]
+    },
+    "Tarde": {
+      "q1": 305,
+      "mediana": 347,
+      "q3": 396,
+      "min": 285,
+      "max": 492,
+      "fora": [
+        159
+      ]
+    },
+    "Noite": {
+      "q1": 221,
+      "mediana": 272,
+      "q3": 340,
+      "min": 202,
+      "max": 362,
+      "fora": []
+    }
+  },
+  "acimaDe600ms": 1,
+  "totalErros": 28,
+  "registros": [
+    {
+      "id": 1,
+      "data": "2026-10-05",
+      "turno": "Noite",
+      "usuarios_simultaneos": 52,
+      "requisicoes_por_minuto": 130,
+      "tempo_resposta_ms": 362,
+      "uso_cpu_percent": 34.7,
+      "erros_5xx": 0
+    },
+    {
+      "id": 2,
+      "data": "2026-10-05",
+      "turno": "Manhã",
+      "usuarios_simultaneos": 58,
+      "requisicoes_por_minuto": 175,
+      "tempo_resposta_ms": 388,
+      "uso_cpu_percent": 40.1,
+      "erros_5xx": 0
+    },
+    {
+      "id": 3,
+      "data": "2026-10-06",
+      "turno": "Noite",
+      "usuarios_simultaneos": 44,
+      "requisicoes_por_minuto": 104,
+      "tempo_resposta_ms": 346,
+      "uso_cpu_percent": 36.1,
+      "erros_5xx": 0
+    },
+    {
+      "id": 4,
+      "data": "2026-10-06",
+      "turno": "Manhã",
+      "usuarios_simultaneos": 90,
+      "requisicoes_por_minuto": 225,
+      "tempo_resposta_ms": 424,
+      "uso_cpu_percent": 66.5,
+      "erros_5xx": 1
+    },
+    {
+      "id": 5,
+      "data": "2026-10-07",
+      "turno": "Tarde",
+      "usuarios_simultaneos": 46,
+      "requisicoes_por_minuto": 119,
+      "tempo_resposta_ms": 305,
+      "uso_cpu_percent": 35.4,
+      "erros_5xx": 0
+    },
+    {
+      "id": 6,
+      "data": "2026-10-07",
+      "turno": "Manhã",
+      "usuarios_simultaneos": 80,
+      "requisicoes_por_minuto": 222,
+      "tempo_resposta_ms": 439,
+      "uso_cpu_percent": 60.3,
+      "erros_5xx": 1
+    },
+    {
+      "id": 7,
+      "data": "2026-10-08",
+      "turno": "Manhã",
+      "usuarios_simultaneos": 85,
+      "requisicoes_por_minuto": 222,
+      "tempo_resposta_ms": 544,
+      "uso_cpu_percent": 70.4,
+      "erros_5xx": 2
+    },
+    {
+      "id": 8,
+      "data": "2026-10-08",
+      "turno": "Manhã",
+      "usuarios_simultaneos": 86,
+      "requisicoes_por_minuto": 222,
+      "tempo_resposta_ms": 487,
+      "uso_cpu_percent": 63.5,
+      "erros_5xx": 1
+    },
+    {
+      "id": 9,
+      "data": "2026-10-09",
+      "turno": "Noite",
+      "usuarios_simultaneos": 29,
+      "requisicoes_por_minuto": 72,
+      "tempo_resposta_ms": 217,
+      "uso_cpu_percent": 20.1,
+      "erros_5xx": 0
+    },
+    {
+      "id": 10,
+      "data": "2026-10-09",
+      "turno": "Tarde",
+      "usuarios_simultaneos": 57,
+      "requisicoes_por_minuto": 157,
+      "tempo_resposta_ms": 387,
+      "uso_cpu_percent": 41.4,
+      "erros_5xx": 0
+    },
+    {
+      "id": 11,
+      "data": "2026-10-12",
+      "turno": "Tarde",
+      "usuarios_simultaneos": 88,
+      "requisicoes_por_minuto": 239,
+      "tempo_resposta_ms": 425,
+      "uso_cpu_percent": 68.9,
+      "erros_5xx": 2
+    },
+    {
+      "id": 12,
+      "data": "2026-10-12",
+      "turno": "Noite",
+      "usuarios_simultaneos": 34,
+      "requisicoes_por_minuto": 93,
+      "tempo_resposta_ms": 255,
+      "uso_cpu_percent": 33.2,
+      "erros_5xx": 0
+    },
+    {
+      "id": 13,
+      "data": "2026-10-13",
+      "turno": "Noite",
+      "usuarios_simultaneos": 26,
+      "requisicoes_por_minuto": 67,
+      "tempo_resposta_ms": 221,
+      "uso_cpu_percent": 21.6,
+      "erros_5xx": 0
+    },
+    {
+      "id": 14,
+      "data": "2026-10-13",
+      "turno": "Tarde",
+      "usuarios_simultaneos": 49,
+      "requisicoes_por_minuto": 116,
+      "tempo_resposta_ms": 330,
+      "uso_cpu_percent": 38.6,
+      "erros_5xx": 0
+    },
+    {
+      "id": 15,
+      "data": "2026-10-14",
+      "turno": "Tarde",
+      "usuarios_simultaneos": 69,
+      "requisicoes_por_minuto": 184,
+      "tempo_resposta_ms": 376,
+      "uso_cpu_percent": 52,
+      "erros_5xx": 0
+    },
+    {
+      "id": 16,
+      "data": "2026-10-14",
+      "turno": "Noite",
+      "usuarios_simultaneos": 37,
+      "requisicoes_por_minuto": 100,
+      "tempo_resposta_ms": 337,
+      "uso_cpu_percent": 32.2,
+      "erros_5xx": 0
+    },
+    {
+      "id": 17,
+      "data": "2026-10-15",
+      "turno": "Manhã",
+      "usuarios_simultaneos": 109,
+      "requisicoes_por_minuto": 285,
+      "tempo_resposta_ms": 526,
+      "uso_cpu_percent": 73.4,
+      "erros_5xx": 4
+    },
+    {
+      "id": 18,
+      "data": "2026-10-15",
+      "turno": "Manhã",
+      "usuarios_simultaneos": 112,
+      "requisicoes_por_minuto": 287,
+      "tempo_resposta_ms": 646,
+      "uso_cpu_percent": 79.5,
+      "erros_5xx": 5
+    },
+    {
+      "id": 19,
+      "data": "2026-10-16",
+      "turno": "Manhã",
+      "usuarios_simultaneos": 75,
+      "requisicoes_por_minuto": 168,
+      "tempo_resposta_ms": 438,
+      "uso_cpu_percent": 54.4,
+      "erros_5xx": 0
+    },
+    {
+      "id": 20,
+      "data": "2026-10-16",
+      "turno": "Manhã",
+      "usuarios_simultaneos": 83,
+      "requisicoes_por_minuto": 205,
+      "tempo_resposta_ms": 476,
+      "uso_cpu_percent": 64.9,
+      "erros_5xx": 1
+    },
+    {
+      "id": 21,
+      "data": "2026-10-19",
+      "turno": "Tarde",
+      "usuarios_simultaneos": 60,
+      "requisicoes_por_minuto": 153,
+      "tempo_resposta_ms": 285,
+      "uso_cpu_percent": 44.7,
+      "erros_5xx": 0
+    },
+    {
+      "id": 22,
+      "data": "2026-10-19",
+      "turno": "Noite",
+      "usuarios_simultaneos": 32,
+      "requisicoes_por_minuto": 99,
+      "tempo_resposta_ms": 340,
+      "uso_cpu_percent": 33.4,
+      "erros_5xx": 0
+    },
+    {
+      "id": 23,
+      "data": "2026-10-20",
+      "turno": "Manhã",
+      "usuarios_simultaneos": 76,
+      "requisicoes_por_minuto": 194,
+      "tempo_resposta_ms": 444,
+      "uso_cpu_percent": 60.5,
+      "erros_5xx": 1
+    },
+    {
+      "id": 24,
+      "data": "2026-10-20",
+      "turno": "Tarde",
+      "usuarios_simultaneos": 58,
+      "requisicoes_por_minuto": 163,
+      "tempo_resposta_ms": 159,
+      "uso_cpu_percent": 40.8,
+      "erros_5xx": 0
+    },
+    {
+      "id": 25,
+      "data": "2026-10-21",
+      "turno": "Manhã",
+      "usuarios_simultaneos": 76,
+      "requisicoes_por_minuto": 199,
+      "tempo_resposta_ms": 467,
+      "uso_cpu_percent": 59.3,
+      "erros_5xx": 1
+    },
+    {
+      "id": 26,
+      "data": "2026-10-21",
+      "turno": "Noite",
+      "usuarios_simultaneos": 36,
+      "requisicoes_por_minuto": 88,
+      "tempo_resposta_ms": 272,
+      "uso_cpu_percent": 29,
+      "erros_5xx": 0
+    },
+    {
+      "id": 27,
+      "data": "2026-10-22",
+      "turno": "Manhã",
+      "usuarios_simultaneos": 63,
+      "requisicoes_por_minuto": 177,
+      "tempo_resposta_ms": 389,
+      "uso_cpu_percent": 45.4,
+      "erros_5xx": 0
+    },
+    {
+      "id": 28,
+      "data": "2026-10-22",
+      "turno": "Noite",
+      "usuarios_simultaneos": 41,
+      "requisicoes_por_minuto": 111,
+      "tempo_resposta_ms": 254,
+      "uso_cpu_percent": 35.2,
+      "erros_5xx": 0
+    },
+    {
+      "id": 29,
+      "data": "2026-10-23",
+      "turno": "Noite",
+      "usuarios_simultaneos": 31,
+      "requisicoes_por_minuto": 60,
+      "tempo_resposta_ms": 347,
+      "uso_cpu_percent": 26.6,
+      "erros_5xx": 0
+    },
+    {
+      "id": 30,
+      "data": "2026-10-23",
+      "turno": "Tarde",
+      "usuarios_simultaneos": 61,
+      "requisicoes_por_minuto": 166,
+      "tempo_resposta_ms": 347,
+      "uso_cpu_percent": 47.4,
+      "erros_5xx": 0
+    },
+    {
+      "id": 31,
+      "data": "2026-10-26",
+      "turno": "Tarde",
+      "usuarios_simultaneos": 58,
+      "requisicoes_por_minuto": 162,
+      "tempo_resposta_ms": 476,
+      "uso_cpu_percent": 51,
+      "erros_5xx": 0
+    },
+    {
+      "id": 32,
+      "data": "2026-10-26",
+      "turno": "Noite",
+      "usuarios_simultaneos": 39,
+      "requisicoes_por_minuto": 107,
+      "tempo_resposta_ms": 274,
+      "uso_cpu_percent": 31,
+      "erros_5xx": 0
+    },
+    {
+      "id": 33,
+      "data": "2026-10-27",
+      "turno": "Noite",
+      "usuarios_simultaneos": 19,
+      "requisicoes_por_minuto": 37,
+      "tempo_resposta_ms": 220,
+      "uso_cpu_percent": 13.6,
+      "erros_5xx": 0
+    },
+    {
+      "id": 34,
+      "data": "2026-10-27",
+      "turno": "Tarde",
+      "usuarios_simultaneos": 70,
+      "requisicoes_por_minuto": 175,
+      "tempo_resposta_ms": 331,
+      "uso_cpu_percent": 55.6,
+      "erros_5xx": 3
+    },
+    {
+      "id": 35,
+      "data": "2026-10-28",
+      "turno": "Tarde",
+      "usuarios_simultaneos": 78,
+      "requisicoes_por_minuto": 194,
+      "tempo_resposta_ms": 396,
+      "uso_cpu_percent": 61.1,
+      "erros_5xx": 2
+    },
+    {
+      "id": 36,
+      "data": "2026-10-28",
+      "turno": "Manhã",
+      "usuarios_simultaneos": 70,
+      "requisicoes_por_minuto": 175,
+      "tempo_resposta_ms": 518,
+      "uso_cpu_percent": 45.8,
+      "erros_5xx": 2
+    },
+    {
+      "id": 37,
+      "data": "2026-10-29",
+      "turno": "Manhã",
+      "usuarios_simultaneos": 79,
+      "requisicoes_por_minuto": 212,
+      "tempo_resposta_ms": 402,
+      "uso_cpu_percent": 59.1,
+      "erros_5xx": 2
+    },
+    {
+      "id": 38,
+      "data": "2026-10-29",
+      "turno": "Noite",
+      "usuarios_simultaneos": 22,
+      "requisicoes_por_minuto": 43,
+      "tempo_resposta_ms": 202,
+      "uso_cpu_percent": 18.2,
+      "erros_5xx": 0
+    },
+    {
+      "id": 39,
+      "data": "2026-10-30",
+      "turno": "Tarde",
+      "usuarios_simultaneos": 68,
+      "requisicoes_por_minuto": 188,
+      "tempo_resposta_ms": 298,
+      "uso_cpu_percent": 53.9,
+      "erros_5xx": 0
+    },
+    {
+      "id": 40,
+      "data": "2026-10-30",
+      "turno": "Tarde",
+      "usuarios_simultaneos": 68,
+      "requisicoes_por_minuto": 182,
+      "tempo_resposta_ms": 492,
+      "uso_cpu_percent": 54.2,
+      "erros_5xx": 0
+    }
+  ]
+}
