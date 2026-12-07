@@ -1,11 +1,10 @@
-import java.sql.Connection;
-import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
 
-import BD.ConexaoBD;
+import BD.JPAUtil;
 import Model.Aluno;
 import Model.Emprestimo;
+import Model.Endereco;
 import Model.Livro;
 import Model.Pessoa;
 import Model.Professor;
@@ -16,7 +15,7 @@ import service.PessoaService;
 
 /**
  * Cuida so da tela. O menu e a leitura dos dados ficam aqui, as regras nos
- * services.
+ * services e o SQL fica por conta do Hibernate.
  */
 public class Main {
 
@@ -25,13 +24,15 @@ public class Main {
     private static final Scanner scanner = new Scanner(System.in);
     private static final PessoaService pessoaService = new PessoaService();
     private static final LivroService livroService = new LivroService();
-    private static final EmprestimoService emprestimoService = new EmprestimoService(pessoaService, livroService);
+    private static final EmprestimoService emprestimoService = new EmprestimoService();
 
     public static void main(String[] args) {
-        try (Connection con = ConexaoBD.conectar()) {
-            System.out.println("Conectado ao banco de dados biblioteca.");
-        } catch (SQLException e) {
-            System.out.println("Nao consegui conectar ao banco: " + e.getMessage());
+        try {
+            // Forca a inicializacao do EntityManagerFactory (e a conexao) aqui.
+            JPAUtil.getEntityManagerFactory();
+            System.out.println("Conectado ao banco de dados biblioteca (Hibernate/JPA).");
+        } catch (RuntimeException e) {
+            System.out.println("Nao consegui iniciar a persistencia: " + e.getMessage());
             System.out.println("Ligue o MySQL do XAMPP e abra o sistema de novo.");
             return;
         }
@@ -82,6 +83,7 @@ public class Main {
             }
             System.out.println();
         }
+        JPAUtil.fechar();
         scanner.close();
     }
 
@@ -105,8 +107,9 @@ public class Main {
         String ra = lerString("RA: ");
         String curso = lerString("Curso: ");
         int anoDeEntrada = lerInteiro("Ano de Entrada: ");
+        Endereco endereco = lerEndereco();
 
-        pessoaService.cadastrar(new Aluno(nome, ra, curso, anoDeEntrada));
+        pessoaService.cadastrar(new Aluno(nome, ra, curso, anoDeEntrada, endereco));
         System.out.println("Aluno cadastrado com sucesso!");
     }
 
@@ -115,8 +118,9 @@ public class Main {
         String nome = lerString("Nome: ");
         String matricula = lerString("Matricula: ");
         String departamento = lerString("Departamento: ");
+        Endereco endereco = lerEndereco();
 
-        pessoaService.cadastrar(new Professor(nome, matricula, departamento));
+        pessoaService.cadastrar(new Professor(nome, matricula, departamento, endereco));
         System.out.println("Professor cadastrado com sucesso!");
     }
 
@@ -126,9 +130,23 @@ public class Main {
         String autor = lerString("Autor: ");
         int ano = lerInteiro("Ano de Publicacao: ");
         int exemplares = lerInteiro("Quantidade de Exemplares: ");
+        String categoria = lerString("Categoria (opcional): ");
 
-        livroService.cadastrar(new Livro(titulo, autor, ano, exemplares));
+        livroService.cadastrar(new Livro(titulo, autor, ano, exemplares), categoria);
         System.out.println("Livro cadastrado com sucesso!");
+    }
+
+    /** Le um Value Object @Embedded; se nada for informado, retorna null. */
+    private static Endereco lerEndereco() {
+        System.out.println("-- Endereco (opcional; deixe tudo em branco para pular) --");
+        String logradouro = lerString("Logradouro: ");
+        String numero = lerString("Numero: ");
+        String cidade = lerString("Cidade: ");
+        String cep = lerString("CEP: ");
+        if (logradouro.isEmpty() && numero.isEmpty() && cidade.isEmpty() && cep.isEmpty()) {
+            return null;
+        }
+        return new Endereco(logradouro, numero, cidade, cep);
     }
 
     private static void listarPessoas() throws BibliotecaException {

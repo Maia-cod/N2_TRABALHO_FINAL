@@ -1,22 +1,72 @@
 package Model;
 
 import exception.LivroIndisponivelException;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
- * Cuida do acervo. Quem conta os exemplares e a propria classe, por dentro de
- * emprestar() e devolver().
+ * Entidade forte do acervo. Quem conta os exemplares e a propria classe, por
+ * dentro de emprestar() e devolver().
  */
+@Entity
+@Table(name = "livro")
 public class Livro {
 
-    /**
-     * Fica separado do resto porque no banco esse e o id gerado automaticamente.
-     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private Long id;
-    private final String titulo;
-    private final String autor;
-    private final int ano;
-    private final int exemplares;
+
+    @Column(name = "titulo", nullable = false, unique = true, length = 200)
+    private String titulo;
+
+    @Column(name = "autor", length = 100)
+    private String autor;
+
+    @Column(name = "ano")
+    private int ano;
+
+    @Column(name = "exemplares")
+    private int exemplares;
+
+    @Column(name = "exemplares_disponiveis")
     private int exemplaresDisponiveis;
+
+    /**
+     * Relacionamento N:M com Categoria usando @JoinTable para gerenciar a
+     * tabela intermediaria, sem criar uma classe para ela.
+     */
+    @ManyToMany(fetch = FetchType.EAGER, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @JoinTable(
+            name = "livro_categoria",
+            joinColumns = @JoinColumn(name = "livro_id"),
+            inverseJoinColumns = @JoinColumn(name = "categoria_id")
+    )
+    private Set<Categoria> categorias = new HashSet<>();
+
+    /** Segundo relacionamento 1:N bidirecional (lado inverso, com mappedBy). */
+    @OneToMany(mappedBy = "livro", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Emprestimo> emprestimos = new ArrayList<>();
+
+    /** Construtor exigido pelo JPA/Hibernate. */
+    protected Livro() {
+    }
 
     public Livro(String titulo, String autor, int ano, int exemplares) {
         if (titulo == null || titulo.trim().length() < 2) {
@@ -30,17 +80,6 @@ public class Livro {
         this.ano = ano;
         this.exemplares = exemplares;
         this.exemplaresDisponiveis = exemplares;
-    }
-
-    /**
-     * Versao usada pelo DAO: monta um livro que ja existe no banco, com id e
-     * exemplares emprestados.
-     */
-    public Livro(Long id, String titulo, String autor, int ano,
-            int exemplares, int exemplaresDisponiveis) {
-        this(titulo, autor, ano, exemplares);
-        this.id = id;
-        this.exemplaresDisponiveis = exemplaresDisponiveis;
     }
 
     public void emprestar() throws LivroIndisponivelException {
@@ -58,6 +97,10 @@ public class Livro {
 
     public boolean isDisponivel() {
         return exemplaresDisponiveis > 0;
+    }
+
+    public Long getId() {
+        return id;
     }
 
     public String getTitulo() {
@@ -80,19 +123,41 @@ public class Livro {
         return exemplaresDisponiveis;
     }
 
-    public Long getId() {
-        return id;
+    public Set<Categoria> getCategorias() {
+        return Collections.unmodifiableSet(categorias);
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    /** Mantem os dois lados do N:M sincronizados. */
+    public void adicionarCategoria(Categoria categoria) {
+        categorias.add(categoria);
+        categoria.adicionarLivro(this);
+    }
+
+    public List<Emprestimo> getEmprestimos() {
+        return Collections.unmodifiableList(emprestimos);
+    }
+
+    /** Mantem os dois lados do 1:N sincronizados. */
+    public void adicionarEmprestimo(Emprestimo emprestimo) {
+        emprestimos.add(emprestimo);
+        emprestimo.setLivro(this);
+    }
+
+    public void removerEmprestimo(Emprestimo emprestimo) {
+        emprestimos.remove(emprestimo);
+        emprestimo.setLivro(null);
     }
 
     @Override
     public String toString() {
-        return String.format("#%s | \"%s\" | %s (%d) | exemplares: %d/%d | %s",
+        String nomes = categorias.stream()
+                .map(Categoria::getNome)
+                .sorted()
+                .collect(Collectors.joining(", "));
+        return String.format("#%s | \"%s\" | %s (%d) | exemplares: %d/%d | %s | categorias: %s",
                 id == null ? "-" : id, titulo, autor, ano,
                 exemplaresDisponiveis, exemplares,
-                isDisponivel() ? "disponivel" : "indisponivel");
+                isDisponivel() ? "disponivel" : "indisponivel",
+                nomes.isEmpty() ? "-" : nomes);
     }
 }

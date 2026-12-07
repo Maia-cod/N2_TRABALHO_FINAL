@@ -1,49 +1,54 @@
 package service;
 
-import java.sql.Connection;
-import java.sql.SQLException;
-import java.time.LocalDate;
-import java.util.List;
-
-import BD.ConexaoBD;
 import BD.EmprestimoDAO;
-import BD.LivroDAO;
+import BD.JPAUtil;
+import BD.PessoaDAO;
 import Model.Emprestimo;
 import Model.Livro;
 import Model.Pessoa;
 import exception.BibliotecaException;
 import exception.EmprestimoNaoEncontradoException;
 import exception.LimiteEmprestimosExcedidoException;
+import exception.LivroNaoEncontradoException;
+import exception.PessoaNaoEncontradaException;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityTransaction;
+import java.time.LocalDate;
+import java.util.List;
 
 /**
  * Regras do emprestimo. O mesmo metodo serve para Aluno e Professor, sem
- * perguntar o tipo.
+ * perguntar o tipo (polimorfismo preservado da N1).
  */
 public class EmprestimoService {
 
     private final EmprestimoDAO emprestimoDAO = new EmprestimoDAO();
-    private final LivroDAO livroDAO = new LivroDAO();
-
-    private final PessoaService pessoaService;
-    private final LivroService livroService;
-
-    public EmprestimoService(PessoaService pessoaService, LivroService livroService) {
-        this.pessoaService = pessoaService;
-        this.livroService = livroService;
-    }
+    private final PessoaDAO pessoaDAO = new PessoaDAO();
 
     /**
-     * Emprestar grava em duas tabelas (livro e emprestimo), entao roda dentro de
-     * uma transacao.
+     * Emprestar mexe em pessoa, livro e emprestimo. Como tudo e um unico
+     * EntityManager, uma transacao JPA cobre o agregado inteiro.
      */
     public void realizarEmprestimo(String documento, String tituloLivro, int dias)
             throws BibliotecaException {
 
-        try (Connection con = ConexaoBD.conectar()) {
-            Pessoa pessoa = pessoaService.buscarPorDocumento(documento);
-            Livro livro = livroService.buscarPorTitulo(tituloLivro);
+        EntityManager em = JPAUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
 
-            if (emprestimoDAO.contarAtivos(con, pessoa) >= pessoa.getLimiteDeEmprestimos()) {
+            Pessoa pessoa = pessoaDAO.buscarPorDocumento(em, documento);
+            if (pessoa == null) {
+                throw new PessoaNaoEncontradaException(documento);
+            }
+            Livro livro = em.createQuery(
+                            "SELECT l FROM Livro l WHERE l.titulo = :titulo", Livro.class)
+                    .setParameter("titulo", tituloLivro.trim())
+                    .getResultStream()
+                    .findFirst()
+                    .orElseThrow(() -> new LivroNaoEncontradoException(tituloLivro));
+
+            if (emprestimoDAO.contarAtivos(em, pessoa) >= pessoa.getLimiteDeEmprestimos()) {
                 throw new LimiteEmprestimosExcedidoException(
                         pessoa.getNome(), pessoa.getLimiteDeEmprestimos());
             }
@@ -51,67 +56,89 @@ public class EmprestimoService {
             Emprestimo emprestimo = new Emprestimo(pessoa, livro, dias);
             livro.emprestar();
 
-            con.setAutoCommit(false);
-            try {
-                livroDAO.atualizarExemplaresDisponiveis(con, livro);
-                emprestimoDAO.inserir(con, emprestimo);
-                con.commit();
-            } catch (SQLException e) {
-                con.rollback();
-                throw e;
+            // Sincroniza os dois lados dos 1:N bidirecionais.
+            pessoa.adicionarEmprestimo(emprestimo);
+            livro.adicionarEmprestimo(emprestimo);
+
+            emprestimoDAO.inserir(em, emprestimo);
+            tx.commit();
+        } catch (Exception e) {
+            if (tx.isActive()) {
+                tx.rollback();
             }
-        } catch (SQLException e) {
-            throw new BibliotecaException("Erro ao acessar o banco: " + e.getMessage());
+            if (e instanceof BibliotecaException) {
+                throw (BibliotecaException) e;
+            }
+            throw new BibliotecaException("Erro ao acessar o banco: " + e.getMessage(), e);
+        } finally {
+            em.close();
         }
     }
 
-    /**
-     * O contador nao fica na Pessoa: os emprestimos em aberto no banco sao a unica
-     * fonte da verdade.
-     */
+    /** O contador vem do status ATIVO no banco, unica fonte da verdade. */
     public int contarEmprestimosAtivos(Pessoa pessoa) throws BibliotecaException {
-        try (Connection con = ConexaoBD.conectar()) {
-            return emprestimoDAO.contarAtivos(con, pessoa);
-        } catch (SQLException e) {
-            throw new BibliotecaException("Erro ao acessar o banco: " + e.getMessage());
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            return emprestimoDAO.contarAtivos(em, pessoa);
+        } catch (RuntimeException e) {
+            throw new BibliotecaException("Erro ao acessar o banco: " + e.getMessage(), e);
+        } finally {
+            em.close();
         }
     }
 
-    /** Devolver tambem mexe em duas tabelas, entao tambem roda em transacao. */
+    /** Devolver tambem mexe em duas entidades, entao roda em transacao. */
     public Emprestimo devolverLivro(String documento, String tituloLivro)
             throws BibliotecaException {
 
-        try (Connection con = ConexaoBD.conectar()) {
-            Pessoa pessoa = pessoaService.buscarPorDocumento(documento);
-            Livro livro = livroService.buscarPorTitulo(tituloLivro);
+        EntityManager em = JPAUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
 
-            Emprestimo emprestimo = emprestimoDAO.buscarAtivo(con, pessoa, livro);
+            Pessoa pessoa = pessoaDAO.buscarPorDocumento(em, documento);
+            if (pessoa == null) {
+                throw new PessoaNaoEncontradaException(documento);
+            }
+            Livro livro = em.createQuery(
+                            "SELECT l FROM Livro l WHERE l.titulo = :titulo", Livro.class)
+                    .setParameter("titulo", tituloLivro.trim())
+                    .getResultStream()
+                    .findFirst()
+                    .orElseThrow(() -> new LivroNaoEncontradoException(tituloLivro));
+
+            Emprestimo emprestimo = emprestimoDAO.buscarAtivo(em, pessoa, livro);
             if (emprestimo == null) {
                 throw new EmprestimoNaoEncontradoException(documento, tituloLivro);
             }
 
+            // Atualiza dataDevolucao, status Enum e a contagem do livro.
             emprestimo.registrarDevolucao(LocalDate.now());
+            emprestimoDAO.registrarDevolucao(em, emprestimo);
 
-            con.setAutoCommit(false);
-            try {
-                emprestimoDAO.registrarDevolucao(con, emprestimo);
-                livroDAO.atualizarExemplaresDisponiveis(con, emprestimo.getLivro());
-                con.commit();
-            } catch (SQLException e) {
-                con.rollback();
-                throw e;
-            }
+            tx.commit();
             return emprestimo;
-        } catch (SQLException e) {
-            throw new BibliotecaException("Erro ao acessar o banco: " + e.getMessage());
+        } catch (Exception e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            if (e instanceof BibliotecaException) {
+                throw (BibliotecaException) e;
+            }
+            throw new BibliotecaException("Erro ao acessar o banco: " + e.getMessage(), e);
+        } finally {
+            em.close();
         }
     }
 
     public List<Emprestimo> listarTodos() throws BibliotecaException {
-        try (Connection con = ConexaoBD.conectar()) {
-            return emprestimoDAO.listarTodos(con);
-        } catch (SQLException e) {
-            throw new BibliotecaException("Erro ao acessar o banco: " + e.getMessage());
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            return emprestimoDAO.listarTodos(em);
+        } catch (RuntimeException e) {
+            throw new BibliotecaException("Erro ao acessar o banco: " + e.getMessage(), e);
+        } finally {
+            em.close();
         }
     }
 }
